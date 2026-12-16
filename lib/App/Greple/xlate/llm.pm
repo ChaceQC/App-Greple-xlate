@@ -26,7 +26,7 @@ characters.  Each engine retains its own C<lang_from>, C<lang_to>, and
 C<method> package variables and advertises context support.
 
     App::Greple::xlate::llm::register_engine(__PACKAGE__,
-        model   => 'gpt-6-astra',
+        model   => 'gpt-6.3-astra',
         options => [ [ reasoning_effort => 'low' ] ],
     );
 

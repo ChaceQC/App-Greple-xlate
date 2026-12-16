@@ -51,7 +51,7 @@ RUN apt-get update && apt-get -yq upgrade \
 
 # Python tools in isolated virtualenvs.  Recent llm releases require
 # openai 3.x, while the legacy gpty command currently requires openai 2.x.
-# Keep them separate so the default llm/gpt5 engine and legacy gpty engines
+# Keep them separate so the default llm/terra engine and legacy gpty engines
 # can coexist.  Venvs also avoid Ubuntu's externally-managed system Python.
 RUN python3 -m venv /opt/venv-llm \
     && python3 -m venv /opt/venv-gpty
