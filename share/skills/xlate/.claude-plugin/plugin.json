@@ -1,0 +1,8 @@
+{
+  "name": "xlate",
+  "description": "Translate documents with greple -Mxlate and improve the source through the translations: cached, paragraph-level retranslation, review of what changed, and an iterative source revision cycle with a report",
+  "author": {
+    "name": "Kazumasa Utashiro",
+    "email": "kaz@utashiro.com"
+  }
+}
