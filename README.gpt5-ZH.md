@@ -16,7 +16,7 @@ App::Greple::xlate - greple 的翻译支持模块
 
 # VERSION
 
-Version 2.03
+Version 2.04
 
 # DESCRIPTION
 

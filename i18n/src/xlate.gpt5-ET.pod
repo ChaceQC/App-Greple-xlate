@@ -18,7 +18,7 @@ Kui C<llm models> ei loetle C<gpt-6.3-astra>, vaadake mudeli registreerimise juh
 
 =head1 VERSION
 
-Version 2.03
+Version 2.04
 
 =head1 DESCRIPTION
 

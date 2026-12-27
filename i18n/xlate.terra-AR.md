@@ -16,7 +16,7 @@ App::Greple::xlate - وحدة دعم الترجمة لأداة greple
 
 # VERSION
 
-Version 2.03
+Version 2.04
 
 # DESCRIPTION
 

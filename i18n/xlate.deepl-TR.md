@@ -16,7 +16,7 @@ Eğer  listede yer `llm models`almıyorsa`gpt-6.3-astra`,  içindeki model kayı
 
 # VERSION
 
-Version 2.03
+Version 2.04
 
 # DESCRIPTION
 

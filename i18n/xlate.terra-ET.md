@@ -16,7 +16,7 @@ Kui `llm models` ei loetle mudelit `gpt-6.3-astra`, vaadake mudeli registreerimi
 
 # VERSION
 
-Version 2.03
+Version 2.04
 
 # DESCRIPTION
 

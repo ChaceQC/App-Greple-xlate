@@ -16,7 +16,7 @@ App::Greple::xlate - μονάδα υποστήριξης μετάφρασης γ
 
 # VERSION
 
-Version 2.03
+Version 2.04
 
 # DESCRIPTION
 

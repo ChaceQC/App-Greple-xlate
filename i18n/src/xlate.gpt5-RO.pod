@@ -18,7 +18,7 @@ Dacă C<llm models> nu listează C<gpt-6.3-astra>, consultați instrucțiunile d
 
 =head1 VERSION
 
-Version 2.03
+Version 2.04
 
 =head1 DESCRIPTION
 

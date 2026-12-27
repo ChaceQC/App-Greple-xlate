@@ -18,7 +18,7 @@ Jika C<llm models> tidak mencantumkan C<gpt-6.3-astra>, lihat petunjuk pendaftar
 
 =head1 VERSION
 
-Version 2.03
+Version 2.04
 
 =head1 DESCRIPTION
 

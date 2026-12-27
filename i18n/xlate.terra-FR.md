@@ -16,7 +16,7 @@ Si `llm models` ne répertorie pas `gpt-6.3-astra`, consultez les instructions d
 
 # VERSION
 
-Version 2.03
+Version 2.04
 
 # DESCRIPTION
 

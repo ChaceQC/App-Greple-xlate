@@ -18,7 +18,7 @@ C<llm models>에 C<gpt-6.3-astra>가 나열되지 않으면 L<App::Greple::xlate
 
 =head1 VERSION
 
-Version 2.03
+Version 2.04
 
 =head1 DESCRIPTION
 

@@ -18,7 +18,7 @@ Si C<llm models> no muestra C<gpt-6.3-astra>, consulta las instrucciones de regi
 
 =head1 VERSION
 
-Version 2.03
+Version 2.04
 
 =head1 DESCRIPTION
 

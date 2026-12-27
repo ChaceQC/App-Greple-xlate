@@ -16,7 +16,7 @@ GPT-6.3 Astra를 사용하려면:
 
 # VERSION
 
-Version 2.03
+Version 2.04
 
 # DESCRIPTION
 

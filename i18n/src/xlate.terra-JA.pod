@@ -18,7 +18,7 @@ C<llm models>にC<gpt-6.3-astra>が表示されない場合は、L<App::Greple::
 
 =head1 VERSION
 
-Version 2.03
+Version 2.04
 
 =head1 DESCRIPTION
 

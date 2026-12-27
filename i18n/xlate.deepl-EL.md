@@ -16,7 +16,7 @@ App::Greple::xlate - ενότητα υποστήριξης μετάφρασης 
 
 # VERSION
 
-Version 2.03
+Version 2.04
 
 # DESCRIPTION
 

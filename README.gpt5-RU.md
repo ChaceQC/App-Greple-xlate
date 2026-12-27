@@ -16,7 +16,7 @@ App::Greple::xlate — модуль поддержки перевода для g
 
 # VERSION
 
-Version 2.03
+Version 2.04
 
 # DESCRIPTION
 

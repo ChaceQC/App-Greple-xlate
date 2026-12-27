@@ -4,13 +4,13 @@
       "Kazumasa Utashiro"
    ],
    "dynamic_config" : 0,
-   "generated_by" : "Minilla/v3.1.29, CPAN::Meta::Converter version 2.150013",
+   "generated_by" : "Minilla/v3.3.2",
    "license" : [
       "perl_5"
    ],
    "meta-spec" : {
       "url" : "http://search.cpan.org/perldoc?CPAN::Meta::Spec",
-      "version" : 2
+      "version" : "2"
    },
    "name" : "App-Greple-xlate",
    "no_index" : {
@@ -47,20 +47,20 @@
       },
       "runtime" : {
          "requires" : {
-            "App::Greple" : "9.23",
-            "App::Greple::msdoc" : "1.06",
+            "App::Greple" : "10.06",
+            "App::Greple::msdoc" : "1.07",
             "App::Greple::stripe" : "1.02",
-            "App::dozo" : "0.9927",
-            "App::optex::textconv" : "1.07",
+            "App::dozo" : "1.05",
+            "App::optex::textconv" : "1.08",
             "Clipboard" : "0",
-            "Command::Run" : "0",
+            "Command::Run" : "1.06",
             "File::Share" : "0",
-            "Getopt::EX::termcolor" : "0",
-            "Getopt::Long::Bash" : "v0.8.0",
+            "Getopt::EX::termcolor" : "1.10",
+            "Getopt::Long::Bash" : "v2.1.0",
             "Hash::Util" : "0",
             "JSON" : "0",
             "List::Util" : "1.56",
-            "Text::ANSI::Fold" : "2.30",
+            "Text::ANSI::Fold" : "2.46",
             "perl" : "v5.26.0"
          }
       },
@@ -82,7 +82,7 @@
          "web" : "https://github.com/kaz-utashiro/App-Greple-xlate"
       }
    },
-   "version" : "2.03",
+   "version" : "2.04",
    "x_authority" : "cpan:UTASHIRO",
    "x_contributors" : [
       "Kazumasa Utashiro <kaz@utashiro.com>"

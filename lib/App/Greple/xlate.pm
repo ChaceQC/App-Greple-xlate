@@ -1,6 +1,6 @@
 package App::Greple::xlate;
 
-our $VERSION = "2.03";
+our $VERSION = "2.04";
 
 =encoding utf-8
 
@@ -23,7 +23,7 @@ instructions in L<App::Greple::xlate::llm::gpt6>.
 
 =head1 VERSION
 
-Version 2.03
+Version 2.04
 
 =head1 DESCRIPTION
 

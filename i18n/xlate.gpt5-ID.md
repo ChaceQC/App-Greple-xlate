@@ -16,7 +16,7 @@ Jika `llm models` tidak mencantumkan `gpt-6.3-astra`, lihat petunjuk pendaftaran
 
 # VERSION
 
-Version 2.03
+Version 2.04
 
 # DESCRIPTION
 
