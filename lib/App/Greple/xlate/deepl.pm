@@ -17,6 +17,7 @@ our $lang_from //= 'ORIGINAL';
 our $lang_to   //= 'JA';
 our $auth_key;
 our $method //= 'deepl';
+our $tty    //= '/dev/tty';
 
 my %param = (
     deepl     => { max => 128 * 1024, sub => \&deepl },
@@ -110,11 +111,10 @@ sub clipboard {
         "$length characters stored in the clipboard.\n",
         "Translate it to \"$lang_to\" and clip again.\n",
         "Then hit enter: ");
-    if (open my $fh, "/dev/tty" or die) {
-        my $answer = <$fh>;
-    }
+    open my $fh, '<', $tty or die "$tty: $!\n";
+    my $answer = <$fh>;
     my $to = Clipboard->paste;
-    $to = decode('utf8', $to) if not utf8::is_utf8($_);
+    $to = decode('utf8', $to) if defined $to and not utf8::is_utf8($to);
     return $to;
 }
 
