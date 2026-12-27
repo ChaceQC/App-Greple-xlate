@@ -2,6 +2,7 @@ use v5.14;
 use warnings;
 use utf8;
 use Encode qw(encode);
+use File::Temp qw(tempdir);
 
 use Test::More;
 
@@ -124,6 +125,113 @@ subtest 'clipboard encoding' => sub {
         is($@, '', 'undef paste does not die');
         is_deeply(\@warns, [], 'undef paste emits no warnings');
         is($got, undef, 'undef paste returns undef');
+    }
+};
+
+sub trap (&) {
+    my $code = shift;
+    eval { $code->() };
+    $@;
+}
+
+subtest 'deepl command not found' => sub {
+    my $empty = tempdir(CLEANUP => 1);
+    local $App::Greple::xlate::opt{progress} = \0;
+    local $App::Greple::xlate::deepl::method = 'deepl';
+    local $ENV{PATH} = $empty;
+
+    my $err = trap { App::Greple::xlate::deepl::deepl("hello\n") };
+    like($err, qr/deepl: command not found/, 'deepl() diagnoses missing command');
+    like($err, qr/pip install deepl/, 'error suggests installing deepl');
+
+    my $err2 = trap { App::Greple::xlate::deepl::xlate("hello\n") };
+    like($err2, qr/deepl: command not found/, 'xlate() diagnoses missing command');
+
+    # A directory named "deepl" in PATH must not be treated as an executable
+    mkdir "$empty/deepl" or die "mkdir: $!";
+    my $err3 = trap { App::Greple::xlate::deepl::deepl("hello\n") };
+    like($err3, qr/deepl: command not found/, 'directory named deepl is ignored');
+};
+
+subtest 'deepl command execution and error handling' => sub {
+    my $tmpdir = tempdir(CLEANUP => 1);
+    my $stub = "$tmpdir/deepl";
+    open my $fh, '>', $stub or die "$stub: $!";
+    print $fh <<'END_STUB';
+#!/usr/bin/env perl
+use strict;
+use warnings;
+my $mode = $ENV{DEEPL_STUB_MODE} // 'ok';
+if ($mode eq 'fail') {
+    print STDERR "Authorization failure, check auth_key\n";
+    exit 1;
+}
+if ($mode eq 'silent_fail') {
+    exit 2;
+}
+if ($mode eq 'fail_with_stdout') {
+    print "some error text\n";
+    print STDERR "Quota exceeded\n";
+    exit 1;
+}
+print STDERR "stub warning\n" if $ENV{DEEPL_STUB_WARN};
+my $text = $ARGV[-1] // '';
+$text =~ s{(<[^>]+>)|([^<>]+)}{ defined $1 ? $1 : uc $2 }ge;
+print $text;
+END_STUB
+    close $fh or die "close $stub: $!";
+    chmod 0755, $stub or die "chmod $stub: $!";
+
+    local $App::Greple::xlate::opt{progress} = \0;
+    local $App::Greple::xlate::deepl::method = 'deepl';
+    local $ENV{PATH} = "$tmpdir:$ENV{PATH}";
+
+    {
+        my @out = App::Greple::xlate::deepl::xlate("hello world\n");
+        is_deeply(\@out, ["HELLO WORLD\n"], 'normal deepl translation succeeds');
+    }
+    {
+        my $out = App::Greple::xlate::deepl::deepl("keep <m id=\"1\" /> here\n");
+        is($out, "KEEP <m id=\"1\" /> HERE\n",
+           'XML-wrapped translation preserves placeholder tags');
+    }
+    {
+        local $ENV{DEEPL_STUB_WARN} = 1;
+        my $errfile = "$tmpdir/stderr.log";
+        my $out;
+        {
+            open my $olderr, '>&', \*STDERR or die "dup STDERR: $!";
+            open STDERR, '>', $errfile or die "open $errfile: $!";
+            $out = eval { App::Greple::xlate::deepl::deepl("warn test\n") };
+            my $err = $@;
+            open STDERR, '>&', $olderr or die "restore STDERR: $!";
+            close $olderr;
+            die $err if $err;
+        }
+        open my $efh, '<', $errfile or die "open $errfile: $!";
+        my $stderr = do { local $/; <$efh> } // '';
+        close $efh;
+        is($out, "WARN TEST\n", 'translation succeeds when command warns on stderr');
+        like($stderr, qr/stub warning/, 'non-fatal stderr output is forwarded');
+    }
+    {
+        local $ENV{DEEPL_STUB_MODE} = 'fail';
+        my $err = trap { App::Greple::xlate::deepl::xlate("hello\n") };
+        like($err, qr/deepl failed:/, 'non-zero exit status is reported');
+        like($err, qr/Authorization failure/, 'stderr from deepl is included');
+    }
+    {
+        local $ENV{DEEPL_STUB_MODE} = 'silent_fail';
+        my $err = trap { App::Greple::xlate::deepl::deepl("hello\n") };
+        like($err, qr/deepl failed \(exit status 2\)/,
+             'non-zero exit without stderr reports exit status');
+    }
+    {
+        local $ENV{DEEPL_STUB_MODE} = 'fail_with_stdout';
+        my $err = trap { App::Greple::xlate::deepl::xlate("hello\n") };
+        like($err, qr/deepl failed:/,
+             'non-zero exit with stdout still fails instead of accepting output');
+        like($err, qr/Quota exceeded/, 'stderr is preserved when stdout is non-empty');
     }
 };
 
